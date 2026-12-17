@@ -13,7 +13,7 @@
 
 name: twenty-crm-railway
 
-x-twenty-image: &twenty-image twentycrm/twenty:v2.60.1@sha256:b190e54ca434ea1ee47fe73b8d76e77d0bf3c6f734fcec58e414108d6867939c
+x-twenty-image: &twenty-image twentycrm/twenty:v2.73.0@sha256:89299bb3ae657a1569d8dff5845ebb2955086e9746d3352805b611ca5d6a22ed
 
 # Variables shared by server and worker (on Railway the worker references the server's values).
 x-twenty-env: &twenty-env

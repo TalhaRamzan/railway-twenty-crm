@@ -10,15 +10,15 @@ Self-host [Twenty](https://github.com/twentyhq/twenty), the open-source CRM
 > deploys. For problems with Twenty itself, use the
 > [upstream repository](https://github.com/twentyhq/twenty).
 
-**Current version:** Twenty **v2.60.1**, pinned by digest
-`twentycrm/twenty@sha256:b190e54ca434ea1ee47fe73b8d76e77d0bf3c6f734fcec58e414108d6867939c`
-(Updated Nov 2026).
+**Current version:** Twenty **v2.73.0**, pinned by digest
+`twentycrm/twenty@sha256:89299bb3ae657a1569d8dff5845ebb2955086e9746d3352805b611ca5d6a22ed`
+(Updated Dec 2026).
 
 ## What you get
 
 | Service | Image | Public | Storage |
 |---|---|---|---|
-| **Twenty** (web app + API) | `twentycrm/twenty:v2.60.1` (digest-pinned) | Yes, HTTPS domain (port 8080), no Railway healthcheck (see below) | none |
+| **Twenty** (web app + API) | `twentycrm/twenty:v2.73.0` (digest-pinned) | Yes, HTTPS domain (port 8080), no Railway healthcheck (see below) | none |
 | **Twenty Worker** (background jobs: imports, workflows, emails, sync, cron) | same image, `yarn worker:prod` | No | none |
 | **Postgres** 17.11 | `postgres:17.11` (digest-pinned) | No | volume |
 | **Redis** 8.6.8 | `redis:8.6.8` (digest-pinned) | No | volume |
@@ -101,7 +101,7 @@ database and used by both server and worker.
 
 ## Email
 
-Twenty v2.60.1 has only two email drivers: `logger` (nothing is sent; emails appear in
+Twenty v2.73.0 has only two email drivers: `logger` (nothing is sent; emails appear in
 the logs) and `smtp`. It has **no HTTP-API mail driver**.
 
 Railway **blocks outbound SMTP on Free, Trial and Hobby plans**. So:

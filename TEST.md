@@ -117,3 +117,12 @@ Upgrade-from version: `twentycrm/twenty:v2.59.3`
 - Measured RAM on Railway (idle, no workspace yet): Twenty ~860 MB, Worker ~1.03 GB, Postgres ~75 MB, Redis ~19 MB → ~2 GB ≈ $20/month RAM.
 - FOUND: if the very first boot is interrupted (e.g. a redeploy while `database:init:prod` is running), the `core` schema exists but is incomplete; later boots skip init and fail with `relation "core.keyValuePair" does not exist`. Fix: reset the database (new Postgres or drop the `core` schema) and deploy once without interrupting. Added to README troubleshooting.
 - Not tested on Railway: sign-up/workspace in the browser and file upload from the UI (verified locally).
+
+## Upgrade log 2026-12-17: v2.60.1 → v2.73.0 (local, Docker)
+
+New pin: `twentycrm/twenty:v2.73.0@sha256:89299bb3ae657a1569d8dff5845ebb2955086e9746d3352805b611ca5d6a22ed`.
+
+- PASS: fresh stack on v2.60.1 → sign up, workspace "UpgradeTest", seed companies; renamed one company to `UpgradeMarker Co`.
+- PASS: switched server + worker to v2.73.0 → `upgrade` ran instance and workspace commands for 2.61 → 2.73 (cross-upgrade supported), server healthy, worker running, no errors in logs.
+- PASS: UI loads after upgrade, all 5 companies incl. `UpgradeMarker Co` present.
+- Checked in source at `twenty/v2.73.0`: email drivers still only `LOGGER`/`SMTP`; entrypoint unchanged in behaviour (init on empty DB, upgrade + cache flush each start).

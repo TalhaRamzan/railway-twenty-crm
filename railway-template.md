@@ -25,18 +25,18 @@ Pinned versions (researched 2026-11-21):
 
 | Service | Image | Digest |
 |---|---|---|
-| Twenty, Twenty Worker | `twentycrm/twenty:v2.60.1` | `sha256:b190e54ca434ea1ee47fe73b8d76e77d0bf3c6f734fcec58e414108d6867939c` |
+| Twenty, Twenty Worker | `twentycrm/twenty:v2.73.0` | `sha256:89299bb3ae657a1569d8dff5845ebb2955086e9746d3352805b611ca5d6a22ed` |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18.6` | `sha256:4fc833b43d2aaf6ecc9b18615f5533602b723a32d0e2efe2dae8ca0f7217c863` |
 | Redis | `redis:8.2.11` | `sha256:b0b01167ff47bc3868e56a967895a26be4230891a1f42a78ab61cdd227accc8d` |
 | Bucket | Railway Storage Bucket | (managed, no image) |
 
-Fallback if v2.60.1 fails the test: `twentycrm/twenty:v2.59.3`
-(`sha256:1a1e8a8db27fef92227e2817678968a17795d586c241be257c3c6305c65706a6`).
+Fallback if v2.73.0 fails the test: `twentycrm/twenty:v2.60.1`
+(`sha256:b190e54ca434ea1ee47fe73b8d76e77d0bf3c6f734fcec58e414108d6867939c`).
 
 **Image field format.** Prefer the digest form, for example
-`twentycrm/twenty@sha256:b190e54c...939c`, so the image can never change under
+`twentycrm/twenty@sha256:89299bb3...a22ed`, so the image can never change under
 the same name. If the Railway image field does not accept a digest, use the tag
-(`twentycrm/twenty:v2.60.1`). Docker Hub version tags are not normally
+(`twentycrm/twenty:v2.73.0`). Docker Hub version tags are not normally
 re-pushed, but only a digest guarantees it. Record which form worked in TEST.md.
 
 ---
@@ -89,7 +89,7 @@ volume between them, which Railway can't do. A bucket works for both.
 
 ## 4. Twenty (server, public)
 
-1. Add **Docker Image** service: `twentycrm/twenty:v2.60.1` (or digest form).
+1. Add **Docker Image** service: `twentycrm/twenty:v2.73.0` (or digest form).
    Name it **`Twenty`**.
 2. **Start command:** leave **empty**. The image's entrypoint (`/app/entrypoint.sh`)
    creates the DB schema on first boot, runs `upgrade` migrations on every start,
@@ -143,7 +143,7 @@ Notes on each variable:
 | `STORAGE_*` | `s3` is converted to `S_3` by Twenty. All values come from the Railway bucket. |
 | `IS_MULTIWORKSPACE_ENABLED=false` | Single-workspace mode: sign-up closes after the first workspace exists. |
 | `IS_WORKSPACE_CREATION_LIMITED_TO_SERVER_ADMINS=true` | Belt and braces: no new workspaces without a server admin, and no sign-up without an invite or approved domain. Upstream says it is ignored during the very first setup. |
-| `EMAIL_DRIVER=logger` | Twenty v2.60.1 only has `logger` and `smtp` drivers. Railway Hobby blocks SMTP. See README → Email. |
+| `EMAIL_DRIVER=logger` | Twenty v2.73.0 only has `logger` and `smtp` drivers. Railway Hobby blocks SMTP. See README → Email. |
 | `TELEMETRY_ENABLED=false` | Privacy default for a self-hosted CRM. Users can turn it on. |
 | `DISABLE_*=false` | Explicit: the server owns migrations and cron registration. |
 | `NODE_OPTIONS` | Caps the Node heap so the server stays inside the 2 GB limit (heap + ~300 MB overhead). |
@@ -209,8 +209,8 @@ read them from the database).
 
 ## 7. Template metadata (publish step)
 
-- **Title:** `Twenty CRM | Open-Source Salesforce Alternative, Pinned & Upgrade-Tested [Updated Nov 2026]`
-- **Short description:** `Self-hosted Twenty v2.60.1 CRM: server + background worker, Postgres, Redis and a Railway bucket for files. Pinned image digests, sign-up locked, upgrade guide and cost estimate.`
+- **Title:** `Twenty CRM | Open-Source Salesforce Alternative, Pinned & Upgrade-Tested [Updated Dec 2026]`
+- **Short description:** `Self-hosted Twenty v2.73.0 CRM: server + background worker, Postgres, Redis and a Railway bucket for files. Pinned image digests, sign-up locked, upgrade guide and cost estimate.`
 - **Category:** CRM / Business tools. **Tags:** `crm`, `twenty`, `salesforce-alternative`, `hubspot-alternative`, `self-hosted`, `open-source`, `sales`.
 - **Icon:** a generic CRM/contacts icon. Do **not** use the Twenty logo (see PLAN section 5, rule 4).
 - **README / overview:** paste README.md (replace the deploy-button placeholder with the real template URL).
