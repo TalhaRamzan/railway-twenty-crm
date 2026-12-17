@@ -126,3 +126,10 @@ New pin: `twentycrm/twenty:v2.73.0@sha256:89299bb3ae657a1569d8dff5845ebb2955086e
 - PASS: switched server + worker to v2.73.0 → `upgrade` ran instance and workspace commands for 2.61 → 2.73 (cross-upgrade supported), server healthy, worker running, no errors in logs.
 - PASS: UI loads after upgrade, all 5 companies incl. `UpgradeMarker Co` present.
 - Checked in source at `twenty/v2.73.0`: email drivers still only `LOGGER`/`SMTP`; entrypoint unchanged in behaviour (init on empty DB, upgrade + cache flush each start).
+
+## 2026-12-18: fresh-user test (from the template, empty project)
+
+- All 4 services SUCCESS. `/healthz` 200, home 200. Worker logs one transient "core.keyValuePair does not exist" at
+  start (it boots before the server finishes migrations, then falls back to env) and then processes jobs normally.
+- Redeploy of Twenty: healthz 200 again. Test project deleted. PASS
+- Not done: creating the first workspace through the UI on the railway.app domain (needs a sign-up there).
